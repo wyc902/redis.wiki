@@ -1,5 +1,5 @@
 redis 的字典定义在dict.h文件中，比较重要的结构有三个
-
+```
 typedef struct dictEntry {
     void *key;
     union {
@@ -25,8 +25,9 @@ typedef struct dict {
     long rehashidx; /* rehashing not in progress if rehashidx == -1 */
     ........
 } dict;
+```
 
-如上所示，下面从底层到上次逐一说明。
+如上所示，下面从底层到上层逐一说明。
 
 dictEntry就是最终存储的每个键值对。看到next指针，真是亲切，链表方式解决哈希冲突。union用来节省空间。
 
