@@ -46,7 +46,7 @@ static int aeApiAddEvent(aeEventLoop *eventLoop, int fd, int mask) {
     return 0;
 }
 ```
-通过在aeApiPoll中调用epoll_wait返回一个events数组，里面的fd都是已经ready的fd。然后把对应的结构添加到eventLoop->firedEvents数组里
+通过在aeApiPoll中调用epoll_wait返回一个events数组，里面的fd都是已经ready的fd。然后把对应的结构添加到eventLoop->fired数组里
 ```
 static int aeApiPoll(aeEventLoop *eventLoop, struct timeval *tvp) {
     aeApiState *state = eventLoop->apidata;
