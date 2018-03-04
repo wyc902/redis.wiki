@@ -8,6 +8,6 @@ cluster模式下的节点间链接的建立有点类似tcp的三次握手。
 1. 7 节点1通过gossip协议广播节点2的信息，其他节点和节点2一一建立联系。
 
 客户端槽分配 cluster addslots 0，1，。。命令
-1 节点1收到命令后更新自己的clusterNode.slots数组，该数组有16384个bit位，第i位是1表示槽i归该node处理，所以更新就是位运算，时间复杂度是常数级的。
-2 节点1更新完自己的slots数组后会向集群里面的其他节点发送自己的clusterNode.slots数组，这样其他节点就会知道节点1处理哪些槽。
-3 节点2收到节点1的clusterNode.slots数组后，通过clusterState.nodes更新和节点1对应的clusterNode结构，同时clusterState.slots数组，这样就知道槽i归节点1处理。
+* 1. 节点1收到命令后更新自己的clusterNode.slots数组，该数组有16384个bit位，第i位是1表示槽i归该node处理，所以更新就是位运算，时间复杂度是常数级的。
+* 1. 节点1更新完自己的slots数组后会向集群里面的其他节点发送自己的clusterNode.slots数组，这样其他节点就会知道节点1处理哪些槽。
+* 1. 节点2收到节点1的clusterNode.slots数组后，通过clusterState.nodes更新和节点1对应的clusterNode结构，同时clusterState.slots数组，这样就知道槽i归节点1处理。
